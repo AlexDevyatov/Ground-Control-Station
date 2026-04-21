@@ -2,7 +2,7 @@
 
 Small Qt pet project for interview prep:
 
-- QML dashboard UI
+- Qt Widgets dashboard UI
 - UDP telemetry receiver on `:45454`
 - JSON parser kept separate from transport
 - network worker isolated in `QThread`
@@ -33,7 +33,8 @@ After that, `appuntitled.exe` can be launched directly from `untitled/build/chec
 ## Architecture
 
 ```text
-Main.qml
+MainWindow
+  -> TelemetryMapWidget
   -> TelemetryController
       -> UdpTelemetryWorker
           -> TelemetryParser

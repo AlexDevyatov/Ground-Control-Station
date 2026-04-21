@@ -5,25 +5,22 @@ project(untitled VERSION 0.1 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Quick Network)
+find_package(Qt6 REQUIRED COMPONENTS Core Widgets Network)
 
 qt_standard_project_setup(REQUIRES 6.10)
 
 qt_add_executable(appuntitled
     main.cpp
+    mainwindow.cpp
+    telemetrymapwidget.cpp
     telemetrycontroller.cpp
     telemetryparser.cpp
     udptelemetryworker.cpp
-)
-
-qt_add_qml_module(appuntitled
-    URI untitled
-    QML_FILES
-        Main.qml
-    SOURCES
-        telemetrycontroller.h
-        telemetryparser.h
-        udptelemetryworker.h
+    mainwindow.h
+    telemetrymapwidget.h
+    telemetrycontroller.h
+    telemetryparser.h
+    udptelemetryworker.h
 )
 
 set_target_properties(appuntitled PROPERTIES
@@ -36,7 +33,7 @@ set_target_properties(appuntitled PROPERTIES
 target_link_libraries(appuntitled
     PRIVATE
         Qt6::Core
-        Qt6::Quick
+        Qt6::Widgets
         Qt6::Network
 )
 

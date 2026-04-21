@@ -1,31 +1,21 @@
-#include <QGuiApplication>
+#include <QApplication>
 #include <QMetaType>
-#include <QQmlApplicationEngine>
-#include <QQmlContext>
 
+#include "mainwindow.h"
 #include "telemetrycontroller.h"
 
 int main(int argc, char *argv[])
 {
-    QGuiApplication app(argc, argv);
+    QApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("Mini GCS"));
     app.setOrganizationName(QStringLiteral("PetProject"));
 
     qRegisterMetaType<TelemetryPacket>("TelemetryPacket");
 
-    QQmlApplicationEngine engine;
     TelemetryController telemetryController;
+    MainWindow window(&telemetryController);
 
-    engine.rootContext()->setContextProperty(QStringLiteral("telemetryController"), &telemetryController);
+    window.show();
 
-    QObject::connect(
-        &engine,
-        &QQmlApplicationEngine::objectCreationFailed,
-        &app,
-        []() { QCoreApplication::exit(-1); },
-        Qt::QueuedConnection);
-
-    engine.loadFromModule("untitled", "Main");
-
-    return QCoreApplication::exec();
+    return app.exec();
 }

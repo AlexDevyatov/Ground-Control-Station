@@ -88,7 +88,12 @@ QVariantList TelemetryController::trail() const
 void TelemetryController::restart()
 {
     m_connectionLabel = QStringLiteral("Rebinding UDP :%1...").arg(kTelemetryPort);
+    m_linkStatus = QStringLiteral("WAITING");
+    m_lastError.clear();
+    m_lastPacketAt = QDateTime();
     emit connectionLabelChanged();
+    emit linkStatusChanged();
+    emit lastErrorChanged();
 
     emit stopWorker();
     emit startWorker(kTelemetryPort);
