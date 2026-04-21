@@ -1,0 +1,10 @@
+build/
+.qtcreator/
+
+# Common local artifacts
+*.user
+*.user.*
+*.autosave
+*.obj
+*.o
+*.tmp
