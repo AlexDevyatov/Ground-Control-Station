@@ -1,5 +1,8 @@
 build/
 .qtcreator/
+.agents/
+AGENTS.md
+PLANS.md
 
 # Common local artifacts
 *.user
